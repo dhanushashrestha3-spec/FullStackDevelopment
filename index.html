@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>धनुषा पाठशाला | Student Learning Platform</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 30px;
+        }
+
+        .logo p {
+            font-size: 13px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 8px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #ffd166;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: #e3efff;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .hero-content h2 {
+            font-size: 38px;
+            color: #173b70;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 60px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            color: #173b70;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* COURSES */
+
+        .course-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .course-card h3 {
+            color: #1769aa;
+            margin: 12px 0;
+        }
+
+        /* RESOURCES */
+
+        .resources-section {
+            background: #eaf2ff;
+        }
+
+        .resource-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .resource-card h3 {
+            color: #1769aa;
+        }
+
+        .resource-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #1769aa;
+            font-weight: bold;
+        }
+
+        .announcement {
+            background: #fff3cd;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        /* GALLERY */
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .gallery-container figure {
+            text-align: center;
+        }
+
+        .gallery-container figcaption {
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* VIDEO AND AUDIO */
+
+        .media-section {
+            background: #eaf2ff;
+        }
+
+        .media-box,
+        .audio-box {
+            background: white;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 750px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .media-box h3,
+        .audio-box h3 {
+            color: #173b70;
+            margin-bottom: 15px;
+        }
+
+        .media-box video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .audio-box audio {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .audio-icon {
+            font-size: 50px;
+            text-align: center;
+            color: #2878d0;
+            margin: 15px;
+        }
+
+        .media-box p,
+        .audio-box p {
+            margin-top: 12px;
+        }
+
+        .audio-box button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .audio-box button:hover {
+            background: #0c477b;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            text-align: center;
+            background: white;
+        }
+
+        .about-section > p {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: #eaf2ff;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .contact-box p {
+            margin: 12px 0;
+        }
+
+    
+
+        footer {
+            background: #173b70;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            <h1>धनुषा पाठशाला</h1>
+
+            <p>A Home of Learning and Knowledge</p>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#tutorials">Tutorials</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <h2>Welcome to धनुषा पाठशाला!</h2>
+
+                <p>
+                    A little home of big dreams, endless learning,
+                    and bright futures. Explore study materials,
+                    exciting courses, helpful tutorials, and everything
+                    you need to make learning fun and easy.
+                </p>
+
+                <a href="#courses" class="btn">
+                    Explore Courses
+                </a>
+
+            </div>
+
+            <figure class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900"
+                    alt="Children studying together">
+
+                <figcaption>
+                    Learning together every day
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        
+
+        <section id="courses" class="section">
+
+            <div class="section-heading">
+
+                <h2>Our Learning Courses</h2>
+
+                <p>
+                    Explore different subjects and improve your knowledge.
+                </p>
+
+            </div>
+
+            <div class="course-container">
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="English learning">
+
+                    <h3>English</h3>
+
+                    <p>
+                        Learn English grammar, vocabulary, reading and writing.
+                    </p>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600" alt="Mathematics">
+
+                    <h3>Mathematics</h3>
+
+                    <p>
+                        Improve your mathematical skills through practice.
+                    </p>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Science learning">
+
+                    <h3>Science</h3>
+
+                    <p>
+                        Discover the world through science and experiments.
+                    </p>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600" alt="Nepali books">
+
+                    <h3>Nepali</h3>
+
+                    <p>
+                        Learn Nepali language, grammar, literature and writing.
+                    </p>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer learning">
+
+                    <h3>Computer</h3>
+
+                    <p>
+                        Learn basic computer skills and digital technology.
+                    </p>
+
+                </article>
+
+
+                <article class="course-card">
+
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600" alt="Study materials">
+
+                    <h3>Social Studies</h3>
+
+                    <p>
+                        Understand society, culture, history and geography.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESOURCES -->
+
+        <section id="resources" class="section resources-section">
+
+            <div class="section-heading">
+
+                <h2>Learning Resources</h2>
+
+                <p>
+                    Helpful materials for your daily studies.
+                </p>
+
+            </div>
+
+            <div class="resource-container">
+
+                <article class="resource-card">
+
+                    <h3>Study Notes</h3>
+
+                    <p>
+                        Read useful notes and important topics for your subjects.
+                    </p>
+
+                    <a href="#tutorials">Read Notes</a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>Practice Questions</h3>
+
+                    <p>
+                        Test your knowledge with practice questions and exercises.
+                    </p>
+
+                    <a href="#courses">Start Practice</a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>Online Books</h3>
+
+                    <p>
+                        Explore educational books and helpful reading materials.
+                    </p>
+
+                    <a href="#courses">Explore Books</a>
+
+                </article>
+
+            </div>
+
+
+            <aside class="announcement">
+
+                <h3>Announcements</h3>
+
+                <p>
+                    Welcome to धनुषा पाठशाला. Keep learning and exploring!
+                </p>
+
+                <p>
+                    New learning materials will be added regularly.
+                </p>
+
+            </aside>
+
+        </section>
+
+
+        
+
+        <section id="gallery" class="section">
+
+            <div class="section-heading">
+
+                <h2>Learning Gallery</h2>
+
+                <p>
+                    A collection of learning and classroom moments.
+                </p>
+
+            </div>
+
+            <div class="gallery-container">
+
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Classroom learning">
+
+                    <figcaption>Classroom Learning</figcaption>
+
+                </figure>
+
+
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Reading time">
+
+                    <figcaption>Reading Time</figcaption>
+
+                </figure>
+
+
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer learning">
+
+                    <figcaption>Computer Learning</figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <section id="tutorials" class="section media-section">
+
+            <div class="section-heading">
+
+                <h2>Video and Audio Lessons</h2>
+
+                <p>
+                    Learn through educational videos and audio.
+                </p>
+
+            </div>
+
+
+            <!-- VIDEO PLAYER -->
+
+            <div class="media-box">
+
+                <h3>Educational Video Lesson</h3>
+
+                <video controls preload="metadata">
+
+                    <source
+                        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video.
+
+                </video>
+
+                <p>
+                    Watch educational videos and improve your knowledge.
+                </p>
+
+            </div>
+
+
+            <!-- AUDIO PLAYER -->
+
+            <div class="audio-box">
+
+                <h3>Educational Audio Lesson</h3>
+
+                <div class="audio-icon">♫</div>
+
+                <audio controls preload="metadata">
+
+                    <source
+                        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                        type="audio/mpeg">
+
+                    Your browser does not support audio.
+
+                </audio>
+
+                <p>
+                    Listen to audio and improve your learning experience.
+                </p>
+
+            </div>
+
+
+            
+
+            <div class="audio-box">
+
+                <h3>Listen to a Learning Lesson</h3>
+
+                <p id="lessonText">
+
+                    Welcome to Dhanusha Pathshala.
+                    Education is the key to success.
+                    Read books, practice every day,
+                    and continue learning new things.
+
+                </p>
+
+                <button onclick="playLesson()">
+                    ▶ Play Lesson
+                </button>
+
+                <button onclick="pauseLesson()">
+                    ⏸ Pause
+                </button>
+
+                <button onclick="stopLesson()">
+                    ⏹ Stop
+                </button>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <section id="about" class="section about-section">
+
+            <div class="section-heading">
+
+                <h2>About धनुषा पाठशाला</h2>
+
+            </div>
+
+            <p>
+
+                धनुषा पाठशाला is a student learning resource platform
+                created to make education simple, interesting and accessible.
+
+                Students can explore different subjects, read learning
+                materials, watch educational videos and listen to audio lessons.
+
+            </p>
+
+        </section>
+
+
+        
+
+        <section id="contact" class="section contact-section">
+
+            <div class="section-heading">
+
+                <h2>Contact Us</h2>
+
+                <p>
+                    We welcome your questions and suggestions.
+                </p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <p>
+                    <strong>Website:</strong> धनुषा पाठशाला
+                </p>
+
+                <p>
+                    <strong>Email:</strong> student@example.com
+                </p>
+
+                <p>
+                    <strong>Location:</strong> Damak, Nepal
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+    <footer>
+
+        <h3>धनुषा पाठशाला</h3>
+
+        <p>Learn Today, Lead Tomorrow.</p>
+
+        <p>
+            &copy; 2026 धनुषा पाठशाला. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    
+
+    <script>
+
+        function playLesson() {
+
+            if (!("speechSynthesis" in window)) {
+                alert("Sorry! Your browser does not support text-to-speech.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            let text = document.getElementById("lessonText").innerText;
+
+            let speech = new SpeechSynthesisUtterance(text);
+
+            speech.lang = "en-US";
+
+            speech.rate = 0.9;
+
+            speech.pitch = 1;
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+
+        function pauseLesson() {
+
+            if (window.speechSynthesis.speaking) {
+
+                window.speechSynthesis.pause();
+
+            }
+
+        }
+
+
+        function stopLesson() {
+
+            window.speechSynthesis.cancel();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
